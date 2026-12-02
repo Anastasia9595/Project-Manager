@@ -27,8 +27,13 @@ const [projects, tasks, workWeek, allCustomerContacts] = await Promise.all([
   internal ? fetchWorkWeek(token) : [],
   internal ? fetchCustomerContacts(token) : [],
 ])
-// Das Dashboard-Widget zeigt nur die ersten Kunden; die volle Liste steht unter /company-profile.
-const customerContacts = allCustomerContacts.slice(0, 5)
+// Dashboard-Widgets zeigen nur eine Vorschau; die volle Liste steht auf der jeweiligen Seite.
+// shortcut: Sortieren im Widget wirkt nur auf die Vorschau, bei Bedarf serverseitig sortieren.
+const PREVIEW_SIZE = 5
+const customerContacts = allCustomerContacts.slice(0, PREVIEW_SIZE)
+const previewProjects = projects.slice(0, PREVIEW_SIZE)
+const viewAll = (count: number, href: string) =>
+  count > PREVIEW_SIZE ? { href, label: dict.dashboard.viewAll } : undefined
 ---
 
 <AppLayout>
@@ -45,8 +50,9 @@ const customerContacts = allCustomerContacts.slice(0, 5)
         <ProjectStats projects={projects} />
         <ProjectsTable
           client:load
-          projects={projects}
+          projects={previewProjects}
           title={dict.dashboard.myProjects.title}
+          viewAll={viewAll(projects.length, "/projects")}
         />
       </div>
       {
@@ -71,6 +77,7 @@ const customerContacts = allCustomerContacts.slice(0, 5)
               client:load
               compact
               contacts={customerContacts}
+              viewAll={viewAll(allCustomerContacts.length, "/company-profile")}
               title={dict.dashboard.customerContacts.title}
             />
           </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { ViewAllLink } from "../view-all-link"
 import type { ColumnDef } from "@tanstack/react-table"
 
 import { Badge } from "@workspace/ui/components/badge"
@@ -143,17 +144,25 @@ export function ProjectsTable({
   showCirculation = false,
   pageSize,
   paginationLabels,
+  viewAll,
 }: {
   projects: Project[]
   title?: string
   showCirculation?: boolean
   pageSize?: number
   paginationLabels?: DataTablePaginationLabels
+  /** Link unter der Tabelle, wenn das Widget nur eine Vorschau zeigt. */
+  viewAll?: { href: string; label: string }
 }) {
   return (
     <div className="rounded-3xl border border-border bg-card p-6">
-      {title && (
-        <h2 className="mb-4 text-xl font-bold text-foreground">{title}</h2>
+      {(title || viewAll) && (
+        <div className="mb-4 flex items-center justify-between gap-4">
+          {title && (
+            <h2 className="text-xl font-bold text-foreground">{title}</h2>
+          )}
+          {viewAll && <ViewAllLink {...viewAll} />}
+        </div>
       )}
       <DataTable
         columns={showCirculation ? columnsWithCirculation : baseColumns}
