@@ -573,6 +573,7 @@ export default {
     },
   },
   dashboard: {
+    viewAll: "View all",
     projectStats: {
       title: "Project Statistics",
       totalProjects: "Total Projects",

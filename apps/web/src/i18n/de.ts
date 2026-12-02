@@ -582,6 +582,7 @@ const de = {
     },
   },
   dashboard: {
+    viewAll: "Alle anzeigen",
     projectStats: {
       title: "Projektstatistiken",
       totalProjects: "Gesamtprojekte",

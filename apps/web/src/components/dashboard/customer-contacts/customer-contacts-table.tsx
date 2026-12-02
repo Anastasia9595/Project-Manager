@@ -7,6 +7,7 @@ import {
   type DataTablePaginationLabels,
 } from "@workspace/ui/components/data-table"
 
+import { ViewAllLink } from "../view-all-link"
 import type { CustomerContact } from "@/models/customer-contact"
 import {
   getCompactColumns,
@@ -20,6 +21,7 @@ export function CustomerContactsTable({
   pageSize,
   paginationLabels,
   locale,
+  viewAll,
 }: {
   contacts: CustomerContact[]
   title?: string
@@ -27,6 +29,8 @@ export function CustomerContactsTable({
   compact?: boolean
   pageSize?: number
   paginationLabels?: DataTablePaginationLabels
+  /** Link unter der Tabelle, wenn das Widget nur eine Vorschau zeigt. */
+  viewAll?: { href: string; label: string }
   locale?: string
 }) {
   const columns = useMemo(
@@ -36,8 +40,13 @@ export function CustomerContactsTable({
 
   return (
     <div className="min-w-0 rounded-3xl border border-border bg-card p-6">
-      {title && (
-        <h2 className="mb-4 text-xl font-bold text-foreground">{title}</h2>
+      {(title || viewAll) && (
+        <div className="mb-4 flex items-center justify-between gap-4">
+          {title && (
+            <h2 className="text-xl font-bold text-foreground">{title}</h2>
+          )}
+          {viewAll && <ViewAllLink {...viewAll} />}
+        </div>
       )}
       <DataTable
         columns={columns}
