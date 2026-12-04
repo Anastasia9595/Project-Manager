@@ -106,6 +106,8 @@ export function ProjectsPage({
       <ProjectsTable
         projects={filteredProjects}
         showCirculation
+        linkNames={canCreate}
+        locale={locale}
         pageSize={PAGE_SIZE}
         paginationLabels={dict.pagination}
       />

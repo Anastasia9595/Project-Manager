@@ -1,0 +1,25 @@
+---
+import AppLayout from "@/layouts/app.astro"
+import { ProjectDetailPage } from "@/components/projects/detail/project-detail-page"
+import { canViewInternalWork, ROLES } from "@/lib/auth/roles"
+import { getRequestSession } from "@/lib/auth/request-session"
+import { fetchProjectDetail } from "@/services/projects/project-detail.repository"
+
+const session = getRequestSession(Astro.cookies, Astro.locals)
+if (!session) return Astro.redirect("/login")
+if (!canViewInternalWork(session.user.role)) return Astro.redirect("/")
+
+const project = await fetchProjectDetail(session.tokens.accessToken, Astro.params.id ?? "")
+if (!project) return new Response(null, { status: 404 })
+---
+
+<AppLayout title={project.name}>
+  <div class="p-6">
+    <ProjectDetailPage
+      client:load
+      project={project}
+      locale={Astro.currentLocale}
+      seesAllTasks={session.user.role === ROLES.ADMIN}
+    />
+  </div>
+</AppLayout>

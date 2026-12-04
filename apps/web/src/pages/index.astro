@@ -51,6 +51,8 @@ const viewAll = (count: number, href: string) =>
         <ProjectsTable
           client:load
           projects={previewProjects}
+          linkNames={internal}
+          locale={locale}
           title={dict.dashboard.myProjects.title}
           viewAll={viewAll(projects.length, "/projects")}
         />

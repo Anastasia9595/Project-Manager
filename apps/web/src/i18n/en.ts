@@ -599,4 +599,33 @@ export default {
       noContacts: "No customer contacts available.",
     },
   },
+  projectDetail: {
+    back: "Projects", toCustomer: "Go to customer",
+    schedule: "Schedule", production: "Production", contacts: "Contacts", texts: "Texts",
+    description: "Description", internalNotes: "Internal notes",
+    tasks: "Tasks", myTasks: "My tasks", noTasks: "No tasks.", done: "Done",
+    fields: {
+      palDate: "PAL date", dataHandover: "Data handover", delivery: "Delivery",
+      distribution: "Distribution", validUntil: "Valid until", mediaType: "Media type",
+      variant: "Variant", category: "Category", printingCompany: "Printer",
+      circulation: "Circulation", deliveryType: "Delivery type",
+      assignedContact: "Responsible", customerContact: "Customer contact",
+    },
+    documents: {
+      title: "Documents", upload: "Upload files", uploading: "Uploading …", empty: "No documents yet.",
+      hint: "PDF, images, Office, ZIP – up to 50 MB per file", delete: "Delete", cancel: "Cancel",
+      confirmTitle: "Delete document?", confirmText: "“{name}” will be permanently deleted.",
+      errorType: "{name}: file type not allowed.", errorSize: "{name}: empty or larger than 50 MB.",
+      errorUpload: "{name}: upload failed.", errorDelete: "Delete failed.",
+    },
+  },
+
+  taskDetail: {
+    back: "Tasks", details: "Details", texts: "Texts", description: "Description", notes: "Notes",
+    project: "Project", priority: "Priority", dueDate: "Due", assignee: "Assignee", tracked: "My tracked time",
+    hours: "h", done: "Done", saveError: "Could not save the status.",
+    bookError: "Could not book the time.", reopenTitle: "Reopen task?",
+    reopenText: "The task will count as open again.", reopen: "Reopen", cancel: "Cancel",
+    priorities: { high: "High", medium: "Medium", low: "Low" },
+  },
 } satisfies Dictionary
