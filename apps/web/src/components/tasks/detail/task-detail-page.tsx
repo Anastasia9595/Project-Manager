@@ -1,9 +1,14 @@
+import { InformationCircleIcon, Note01Icon } from "@hugeicons/core-free-icons"
 import { useEffect, useState } from "react"
 
 import { Toaster } from "@workspace/ui/components/sonner"
 import { Switch } from "@workspace/ui/components/switch"
 
+import { DetailHeader } from "@/components/customer-contacts/detail/detail-header"
+import { TaskPriorityBadge } from "@/components/dashboard/my-tasks/task-priority-badge"
 import { FieldCard } from "@/components/projects/detail/field-card"
+import { TextCard } from "@/components/projects/detail/text-card"
+import { Card } from "@/components/shared/card"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
 import { useStopTimer } from "@/hooks/use-stop-timer"
 import { useTaskCompletion } from "@/hooks/use-task-completion"
@@ -32,34 +37,38 @@ export function TaskDetailPage({ task, locale }: { task: TaskDetail; locale?: st
 
   return (
     <div className="flex flex-col gap-6">
-      <a href={localizedPath("/tasks", locale)} className="text-sm text-muted-foreground hover:text-foreground">
-        ← {t.back}
-      </a>
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="min-w-0 text-2xl font-bold wrap-break-word text-foreground">{task.title}</h1>
-        <label className="flex items-center gap-3 text-sm text-foreground">
+      <DetailHeader
+        customer={task.title}
+        overviewHref={localizedPath("/tasks", locale)}
+        texts={{ title: t.back, detail: { breadcrumbLabel: t.breadcrumbLabel } }}
+      />
+      <Card className="flex flex-wrap items-center gap-4 p-6">
+        <div className="min-w-0 flex-1 basis-64">
+          <h1 className="text-2xl font-bold wrap-break-word text-foreground">{task.title}</h1>
+          {task.project && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {t.project}:{" "}
+              <a href={getProjectHref(task.project.id, locale)} className="font-medium text-foreground underline underline-offset-4">
+                {task.project.name}
+              </a>
+            </p>
+          )}
+        </div>
+        <TaskPriorityBadge priority={task.priority} label={t.priorities[task.priority]} />
+        <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-foreground">
           {t.done}
           <Switch checked={done} onCheckedChange={(next) => (next ? save(true) : setConfirmReopen(true))} />
         </label>
-      </header>
-      {task.project && (
-        <p className="text-sm text-muted-foreground">
-          {t.project}:{" "}
-          <a href={getProjectHref(task.project.id, locale)} className="font-medium text-foreground hover:underline">
-            {task.project.name}
-          </a>
-        </p>
-      )}
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <FieldCard title={t.details} fields={[
-          [t.priority, t.priorities[task.priority]],
+      </Card>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22.5rem]">
+        <TextCard icon={Note01Icon} title={t.texts} texts={[
+          [t.description, task.description],
+          [t.notes, task.notes],
+        ]} />
+        <FieldCard icon={InformationCircleIcon} title={t.details} fields={[
           [t.dueDate, task.dueDate ? formatDate(task.dueDate, locale) : ""],
           [t.assignee, task.assignee],
           [t.tracked, `${hours} ${t.hours}`],
-        ]} />
-        <FieldCard title={t.texts} fields={[
-          [t.description, task.description],
-          [t.notes, task.notes],
         ]} />
       </div>
       <ConfirmDialog

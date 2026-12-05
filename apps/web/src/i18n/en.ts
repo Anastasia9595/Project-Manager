@@ -600,7 +600,7 @@ export default {
     },
   },
   projectDetail: {
-    back: "Projects", toCustomer: "Go to customer",
+    back: "Projects", breadcrumbLabel: "Breadcrumb", toCustomer: "Go to customer",
     schedule: "Schedule", production: "Production", contacts: "Contacts", texts: "Texts",
     description: "Description", internalNotes: "Internal notes",
     tasks: "Tasks", myTasks: "My tasks", noTasks: "No tasks.", done: "Done",
@@ -613,7 +613,7 @@ export default {
     },
     documents: {
       title: "Documents", upload: "Upload files", uploading: "Uploading …", empty: "No documents yet.",
-      hint: "PDF, images, Office, ZIP – up to 50 MB per file", delete: "Delete", cancel: "Cancel",
+      hint: "PDF, images, Office, ZIP – up to 50 MB per file", delete: "Delete", cancel: "Cancel", download: "Download",
       confirmTitle: "Delete document?", confirmText: "“{name}” will be permanently deleted.",
       errorType: "{name}: file type not allowed.", errorSize: "{name}: empty or larger than 50 MB.",
       errorUpload: "{name}: upload failed.", errorDelete: "Delete failed.",
@@ -621,7 +621,7 @@ export default {
   },
 
   taskDetail: {
-    back: "Tasks", details: "Details", texts: "Texts", description: "Description", notes: "Notes",
+    back: "Tasks", breadcrumbLabel: "Breadcrumb", details: "Details", texts: "Texts", description: "Description", notes: "Notes",
     project: "Project", priority: "Priority", dueDate: "Due", assignee: "Assignee", tracked: "My tracked time",
     hours: "h", done: "Done", saveError: "Could not save the status.",
     bookError: "Could not book the time.", reopenTitle: "Reopen task?",

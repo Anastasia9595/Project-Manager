@@ -1,17 +1,26 @@
-import { Card } from "@/components/shared/card"
+import type { IconSvgElement } from "@hugeicons/react"
 
-export function FieldCard({ title, fields }: { title: string; fields: [label: string, value: string][] }) {
+import { SectionCard } from "./section-card"
+
+export function FieldCard({
+  icon,
+  title,
+  fields,
+}: {
+  icon: IconSvgElement
+  title: string
+  fields: [label: string, value: string][]
+}) {
   return (
-    <Card className="p-6">
-      <h2 className="mb-4 text-lg font-bold text-foreground">{title}</h2>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-3 text-sm">
+    <SectionCard icon={icon} title={title}>
+      <dl className="divide-y divide-border text-sm">
         {fields.map(([label, value]) => (
-          <div key={label} className="contents">
+          <div key={label} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-2.5 first:pt-0 last:pb-0">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className="wrap-break-word whitespace-pre-line text-foreground">{value || "–"}</dd>
+            <dd className="min-w-0 text-right font-medium wrap-break-word text-foreground">{value || "–"}</dd>
           </div>
         ))}
       </dl>
-    </Card>
+    </SectionCard>
   )
 }

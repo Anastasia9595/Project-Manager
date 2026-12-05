@@ -609,7 +609,7 @@ const de = {
     },
   },
   projectDetail: {
-    back: "Projekte", toCustomer: "Zum Kunden",
+    back: "Projekte", breadcrumbLabel: "Brotkrumen-Navigation", toCustomer: "Zum Kunden",
     schedule: "Termine", production: "Produktion", contacts: "Kontakte", texts: "Texte",
     description: "Beschreibung", internalNotes: "Interne Notizen",
     tasks: "Aufgaben", myTasks: "Meine Aufgaben", noTasks: "Keine Aufgaben.", done: "Erledigt",
@@ -622,7 +622,7 @@ const de = {
     },
     documents: {
       title: "Dokumente", upload: "Dateien hochladen", uploading: "Lädt hoch …", empty: "Noch keine Dokumente.",
-      hint: "PDF, Bilder, Office, ZIP – bis 50 MB je Datei", delete: "Löschen", cancel: "Abbrechen",
+      hint: "PDF, Bilder, Office, ZIP – bis 50 MB je Datei", delete: "Löschen", cancel: "Abbrechen", download: "Herunterladen",
       confirmTitle: "Dokument löschen?", confirmText: "„{name}“ wird dauerhaft gelöscht.",
       errorType: "{name}: Dateityp nicht erlaubt.", errorSize: "{name}: leer oder größer als 50 MB.",
       errorUpload: "{name}: Hochladen fehlgeschlagen.", errorDelete: "Löschen fehlgeschlagen.",
@@ -630,7 +630,7 @@ const de = {
   },
 
   taskDetail: {
-    back: "Aufgaben", details: "Details", texts: "Texte", description: "Beschreibung", notes: "Notizen",
+    back: "Aufgaben", breadcrumbLabel: "Brotkrumen-Navigation", details: "Details", texts: "Texte", description: "Beschreibung", notes: "Notizen",
     project: "Projekt", priority: "Priorität", dueDate: "Fällig", assignee: "Zuständig", tracked: "Meine erfasste Zeit",
     hours: "Std.", done: "Erledigt", saveError: "Der Status konnte nicht gespeichert werden.",
     bookError: "Die Zeit konnte nicht gebucht werden.", reopenTitle: "Aufgabe wieder öffnen?",
