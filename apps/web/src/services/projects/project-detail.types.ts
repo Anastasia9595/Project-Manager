@@ -31,8 +31,8 @@ export type ProjectDetailRow = {
   printing_company: { company_name: string | null; company_suffix: string | null } | null
   circulation: number | null
   delivery_type: string | null
-  assigned_contact: PersonRow | null
-  tenant_user: PersonRow | null
+  assigned_contact: (PersonRow & { email: string | null; avatar: string | null }) | null
+  tenant_user: (PersonRow & { email: string | null }) | null
   project_description: string | null
   internal_notes: string | null
   tasks: {
@@ -80,7 +80,10 @@ export type ProjectDetail = {
   circulation: number | null
   deliveryType: string
   assignedContact: string
+  assignedContactEmail: string
+  assignedContactAvatarId: string | null
   customerContact: string
+  customerContactEmail: string
   description: string
   internalNotes: string
   tasks: ProjectTaskItem[]

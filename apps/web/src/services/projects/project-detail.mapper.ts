@@ -29,7 +29,10 @@ export function toProjectDetail(row: ProjectDetailRow): ProjectDetail | null {
     circulation: row.circulation,
     deliveryType: row.delivery_type ?? "",
     assignedContact: person(row.assigned_contact),
+    assignedContactEmail: row.assigned_contact?.email ?? "",
+    assignedContactAvatarId: row.assigned_contact?.avatar ?? null,
     customerContact: person(row.tenant_user),
+    customerContactEmail: row.tenant_user?.email ?? "",
     description: row.project_description ?? "",
     internalNotes: row.internal_notes ?? "",
     tasks: (row.tasks ?? []).map((task) => ({

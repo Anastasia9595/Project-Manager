@@ -1,4 +1,4 @@
-import { Delete02Icon, Download01Icon, File01Icon, Upload01Icon } from "@hugeicons/core-free-icons"
+import { CloudUploadIcon, Delete02Icon, Download01Icon, File01Icon, Upload01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { useState } from "react"
 import { toast } from "sonner"
@@ -31,6 +31,7 @@ export function DocumentsCard({
 }) {
   const [busy, setBusy] = useState(false)
   const [pending, setPending] = useState<ProjectDocument | null>(null)
+  const [dragging, setDragging] = useState(false)
   const base = `/api/projects/${projectId}/documents`
 
   async function uploadAll(files: File[]) {
@@ -88,10 +89,31 @@ export function DocumentsCard({
         </label>
       }
     >
+      <div
+        onDragOver={(event) => {
+          if (!event.dataTransfer.types.includes("Files")) return
+          event.preventDefault()
+          setDragging(true)
+        }}
+        onDragLeave={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false)
+        }}
+        onDrop={(event) => {
+          event.preventDefault()
+          setDragging(false)
+          const files = Array.from(event.dataTransfer.files)
+          if (!busy && files.length) void uploadAll(files)
+        }}
+        className={`rounded-2xl ${dragging ? "outline-2 outline-offset-4 outline-due-today outline-dashed" : ""}`}
+      >
       {documents.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-          {t.empty}
-        </p>
+        <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-border px-6 py-8 text-center">
+          <div className="mb-3 flex size-12 items-center justify-center rounded-full bg-secondary text-due-today">
+            <HugeiconsIcon icon={CloudUploadIcon} className="size-5" strokeWidth={2} aria-hidden />
+          </div>
+          <p className="text-sm font-bold text-foreground">{t.empty}</p>
+          <p className="mt-2 max-w-md text-sm text-muted-foreground">{t.emptyHint}</p>
+        </div>
       ) : (
         <ul className="flex flex-col gap-3">
           {documents.map((document) => (
@@ -121,6 +143,7 @@ export function DocumentsCard({
           ))}
         </ul>
       )}
+      </div>
 
       <ConfirmDialog
         open={pending !== null}

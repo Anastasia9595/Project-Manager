@@ -19,7 +19,7 @@ export function SectionCard({
   return (
     <Card className="p-6">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-due-today">
           <HugeiconsIcon icon={icon} className="size-5" strokeWidth={2} aria-hidden />
         </div>
         <div className="min-w-0 flex-1">

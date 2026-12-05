@@ -1,5 +1,5 @@
 import { InformationCircleIcon, Note01Icon } from "@hugeicons/core-free-icons"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 
 import { Toaster } from "@workspace/ui/components/sonner"
 import { Switch } from "@workspace/ui/components/switch"
@@ -10,11 +10,9 @@ import { FieldCard } from "@/components/projects/detail/field-card"
 import { TextCard } from "@/components/projects/detail/text-card"
 import { Card } from "@/components/shared/card"
 import { ConfirmDialog } from "@/components/shared/confirm-dialog"
-import { useStopTimer } from "@/hooks/use-stop-timer"
-import { useTaskCompletion } from "@/hooks/use-task-completion"
+import { useSetTaskDone } from "@/hooks/use-set-task-done"
 import { getDictionary } from "@/i18n"
 import { getProjectHref } from "@/lib/detail-links"
-import { rehydrateTaskTimer, useTaskTimerStore } from "@/lib/task-timer-store"
 import type { TaskDetail } from "@/services/tasks/task-detail.mapper"
 import { formatDate } from "@/utils/format-date"
 import { localizedPath } from "@/utils/localized-path"
@@ -23,14 +21,10 @@ export function TaskDetailPage({ task, locale }: { task: TaskDetail; locale?: st
   const t = getDictionary(locale).taskDetail
   const [done, setDone] = useState(task.done)
   const [confirmReopen, setConfirmReopen] = useState(false)
-  const saveCompletion = useTaskCompletion(t.saveError)
-  const stopTimer = useStopTimer(t.bookError)
-  useEffect(() => rehydrateTaskTimer(), [])
+  const setTaskDone = useSetTaskDone(t)
 
   function save(next: boolean) {
-    setDone(next)
-    if (next && useTaskTimerStore.getState().active?.taskId === task.id) stopTimer()
-    void saveCompletion(task.id, next, () => setDone(!next))
+    setTaskDone(task.id, next, setDone)
   }
 
   const hours = (task.trackedMinutes / 60).toLocaleString("de-DE", { maximumFractionDigits: 2 })

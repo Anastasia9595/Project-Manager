@@ -67,5 +67,13 @@ const namesGranted = existing.some(
   (p) => p.collection === "directus_users" && p.action === "read" && p.fields?.includes("first_name"),
 )
 if (!namesGranted) await grant("directus_users", "read", ["id", "first_name", "last_name"])
+// E-Mail und Profilbild nur von Kollegen und Admins (Kontaktkarte der Projektseite), nicht von Kunden-Logins.
+const emailGranted = existing.some(
+  (p) => p.collection === "directus_users" && p.action === "read" && p.fields?.includes("email"),
+)
+if (!emailGranted)
+  await grant("directus_users", "read", ["id", "email", "avatar"], {
+    role: { name: { _in: ["Administrator", "Agentur Mitarbeiter"] } },
+  })
 for (const c of ["media_types", "media_variants", "media_categories", "printing_companies", "tenant_users"])
   if (!has(c, "read")) await grant(c, "read")

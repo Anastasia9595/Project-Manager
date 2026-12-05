@@ -7,10 +7,13 @@ und Dokumenten. Von dort geht es zum Kunden (`/company-profile/[id]`) und zu jed
 ## Entscheidungen
 - **Nur Admin und Agentur** (`canViewInternalWork`) für beide neuen Seiten und die Dokument-Routen. Kunden werden
   auf `/` umgeleitet (API: `403`); für sie ist der Projektname kein Link.
-- **Projektdaten nur lesen.** Kein Bearbeiten.
+- **Projektdaten nur lesen**, außer den internen Notizen (`PUT /api/projects/[id]/notes`, höchstens 2000 Zeichen).
+  Wer sie ändern darf, regelt die bestehende `update`-Regel in Directus (eigene, selbst angelegte oder nicht
+  zugewiesene Projekte).
 - **Aufgaben: nur die, die Directus der Person zeigt** (Mitarbeiter: zugewiesene oder selbst angelegte; Admin: alle).
   Die Rechte an `tasks` bleiben. Überschrift der Karte: „Meine Aufgaben“ für Mitarbeiter, „Aufgaben“ für Admin.
-- **Kein Fortschrittsbalken auf der Detailseite**, er wäre für Mitarbeiter nur ein Teilstand.
+- **Kennzahlen im Kopf:** Aufgaben (erledigt/gesamt, nur die sichtbaren), PAL-Termin, Auflage, Medientyp. Kein
+  Fortschrittsbalken.
 - **Dokumente:** hochladen (mehrere), herunterladen, löschen mit `ConfirmDialog`. Keine Kategorien.
 - **Dateitypen:** PDF, JPG, PNG, WEBP, TIFF, DOC(X), XLS(X), PPT(X), ZIP; je Datei höchstens 50 MB.
   AI/PSD/INDD sind nicht erlaubt.
@@ -61,6 +64,8 @@ Claude legt sie per API an, aber erst nach ausdrücklicher Freigabe.
    - `printing_lines_files`: `read`, `create`, `delete`
    - `directus_files`: `delete`, nur wenn die Datei an einem Projekt hängt **oder** selbst hochgeladen wurde
    - `directus_users`: `read` auf `id`, `first_name`, `last_name` für alle Benutzer
+   - `directus_users`: `read` auf `id`, `email`, `avatar`, nur für Benutzer mit Rolle „Administrator“ oder „Agentur Mitarbeiter“
+     (Kontaktkarte: „Schreiben“ und Profilbild; Kundenkontakte zeigen Initialen)
    - `read` auf `media_types`, `media_variants`, `media_categories`, `printing_companies`, `tenant_users`
      prüfen und nur Fehlendes ergänzen
 
