@@ -3,7 +3,7 @@ import type { Project, ProjectStatus } from "@/models/project"
 
 import type { PrintingLineRow, PrintingLineStatus } from "./projects.types"
 
-const STATUS: Record<
+export const STATUS: Record<
   Exclude<PrintingLineStatus, "cancelled">,
   ProjectStatus
 > = {

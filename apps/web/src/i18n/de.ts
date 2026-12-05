@@ -608,6 +608,49 @@ const de = {
       noContacts: "Keine Kundenkontakte verfügbar.",
     },
   },
+  projectDetail: {
+    tasksDone: "{done} / {total} erledigt ({percent} %)",
+    scheduleNotes: {
+      palDate: "Haupttermin", dataHandover: "Vorstufe", delivery: "Anlieferung",
+      distribution: "Start", validUntil: "Laufzeitende",
+    },
+    pieces: "{count} Stück",
+    back: "Projekte", breadcrumbLabel: "Brotkrumen-Navigation", toCustomer: "Zum Kunden",
+    schedule: "Termine", production: "Produktion", contacts: "Kontakte",
+    description: "Beschreibung", internalNotes: "Interne Notizen",
+    noContact: "Nicht zugewiesen", write: "Schreiben", roles: { assigned: "Verantwortlich", customer: "Kunde" },
+    notesDialog: {
+      add: "Notiz hinzufügen", edit: "Notiz bearbeiten", save: "Speichern", saving: "Speichert …", cancel: "Abbrechen",
+      conflict: "Die Notiz wurde inzwischen geändert. Kopiere deinen Text und lade die Seite neu. Eventuell wurde dein letzter Versuch schon gespeichert.",
+      tooLong: "Zu lang:",
+      forbidden: "Du darfst die Notizen dieses Projekts nicht ändern.", failed: "Die Notiz konnte nicht gespeichert werden.",
+    },
+    noDescription: "Keine Beschreibung hinterlegt.", noInternalNotes: "Keine internen Notizen hinterlegt.",
+    tasks: "Aufgaben", myTasks: "Meine Aufgaben", noTasks: "Keine Aufgaben.",
+    fields: {
+      palDate: "PAL-Termin", dataHandover: "Datenübergabe", delivery: "Lieferung",
+      distribution: "Verteilung", validUntil: "Gültig bis", mediaType: "Medientyp",
+      variant: "Variante", category: "Kategorie", printingCompany: "Druckerei",
+      circulation: "Auflage", deliveryType: "Lieferart",
+    },
+    documents: {
+      title: "Dokumente", upload: "Dateien hochladen", uploading: "Lädt hoch …", empty: "Noch keine Dokumente.",
+      emptyHint: "Dateien hierher ziehen oder über „Dateien hochladen“ auswählen, um Druckdaten und Korrekturabzüge abzulegen.",
+      hint: "PDF, Bilder, Office, ZIP – bis 50 MB je Datei", delete: "Löschen", cancel: "Abbrechen", download: "Herunterladen",
+      confirmTitle: "Dokument löschen?", confirmText: "„{name}“ wird dauerhaft gelöscht.",
+      errorType: "{name}: Dateityp nicht erlaubt.", errorSize: "{name}: leer oder größer als 50 MB.",
+      errorUpload: "{name}: Hochladen fehlgeschlagen.", errorDelete: "Löschen fehlgeschlagen.",
+    },
+  },
+
+  taskDetail: {
+    back: "Aufgaben", breadcrumbLabel: "Brotkrumen-Navigation", details: "Details", texts: "Texte", description: "Beschreibung", notes: "Notizen",
+    project: "Projekt", priority: "Priorität", dueDate: "Fällig", assignee: "Zuständig", tracked: "Meine erfasste Zeit",
+    hours: "Std.", done: "Erledigt", saveError: "Der Status konnte nicht gespeichert werden.",
+    bookError: "Die Zeit konnte nicht gebucht werden.", reopenTitle: "Aufgabe wieder öffnen?",
+    reopenText: "Die Aufgabe gilt danach wieder als offen.", reopen: "Wieder öffnen", cancel: "Abbrechen",
+    priorities: { high: "Hoch", medium: "Mittel", low: "Niedrig" },
+  },
 }
 
 export type Dictionary = {
@@ -621,6 +664,8 @@ export type Dictionary = {
   calendarPage: typeof de.calendarPage
   timeTrackingPage: typeof de.timeTrackingPage
   dashboard: typeof de.dashboard
+  projectDetail: typeof de.projectDetail
+  taskDetail: typeof de.taskDetail
 }
 
 export default de satisfies Dictionary

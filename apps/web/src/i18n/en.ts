@@ -599,4 +599,47 @@ export default {
       noContacts: "No customer contacts available.",
     },
   },
+  projectDetail: {
+    tasksDone: "{done} / {total} done ({percent}%)",
+    scheduleNotes: {
+      palDate: "Main date", dataHandover: "Prepress", delivery: "Arrival",
+      distribution: "Start", validUntil: "End of validity",
+    },
+    pieces: "{count} pcs",
+    back: "Projects", breadcrumbLabel: "Breadcrumb", toCustomer: "Go to customer",
+    schedule: "Schedule", production: "Production", contacts: "Contacts",
+    description: "Description", internalNotes: "Internal notes",
+    noContact: "Not assigned", write: "Write", roles: { assigned: "Responsible", customer: "Customer" },
+    notesDialog: {
+      add: "Add note", edit: "Edit note", save: "Save", saving: "Saving …", cancel: "Cancel",
+      conflict: "The note was changed in the meantime. Copy your text and reload the page. Your last attempt may already have been saved.",
+      tooLong: "Too long:",
+      forbidden: "You may not change the notes of this project.", failed: "The note could not be saved.",
+    },
+    noDescription: "No description yet.", noInternalNotes: "No internal notes yet.",
+    tasks: "Tasks", myTasks: "My tasks", noTasks: "No tasks.",
+    fields: {
+      palDate: "PAL date", dataHandover: "Data handover", delivery: "Delivery",
+      distribution: "Distribution", validUntil: "Valid until", mediaType: "Media type",
+      variant: "Variant", category: "Category", printingCompany: "Printer",
+      circulation: "Circulation", deliveryType: "Delivery type",
+    },
+    documents: {
+      title: "Documents", upload: "Upload files", uploading: "Uploading …", empty: "No documents yet.",
+      emptyHint: "Drag files here or pick them with “Upload files” to store print data and proofs.",
+      hint: "PDF, images, Office, ZIP – up to 50 MB per file", delete: "Delete", cancel: "Cancel", download: "Download",
+      confirmTitle: "Delete document?", confirmText: "“{name}” will be permanently deleted.",
+      errorType: "{name}: file type not allowed.", errorSize: "{name}: empty or larger than 50 MB.",
+      errorUpload: "{name}: upload failed.", errorDelete: "Delete failed.",
+    },
+  },
+
+  taskDetail: {
+    back: "Tasks", breadcrumbLabel: "Breadcrumb", details: "Details", texts: "Texts", description: "Description", notes: "Notes",
+    project: "Project", priority: "Priority", dueDate: "Due", assignee: "Assignee", tracked: "My tracked time",
+    hours: "h", done: "Done", saveError: "Could not save the status.",
+    bookError: "Could not book the time.", reopenTitle: "Reopen task?",
+    reopenText: "The task will count as open again.", reopen: "Reopen", cancel: "Cancel",
+    priorities: { high: "High", medium: "Medium", low: "Low" },
+  },
 } satisfies Dictionary

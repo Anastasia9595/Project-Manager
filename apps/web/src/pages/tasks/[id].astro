@@ -1,0 +1,20 @@
+---
+import AppLayout from "@/layouts/app.astro"
+import { TaskDetailPage } from "@/components/tasks/detail/task-detail-page"
+import { canViewInternalWork } from "@/lib/auth/roles"
+import { getRequestSession } from "@/lib/auth/request-session"
+import { fetchTaskDetail } from "@/services/tasks/task-detail.repository"
+
+const session = getRequestSession(Astro.cookies, Astro.locals)
+if (!session) return Astro.redirect("/login")
+if (!canViewInternalWork(session.user.role)) return Astro.redirect("/")
+
+const task = await fetchTaskDetail(session.tokens.accessToken, Astro.params.id ?? "")
+if (!task) return new Response(null, { status: 404 })
+---
+
+<AppLayout title={task.title}>
+  <div class="p-6">
+    <TaskDetailPage client:load task={task} locale={Astro.currentLocale} />
+  </div>
+</AppLayout>

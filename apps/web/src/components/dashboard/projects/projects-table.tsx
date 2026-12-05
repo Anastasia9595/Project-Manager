@@ -1,5 +1,6 @@
 "use client"
 
+import { useMemo } from "react"
 import { ViewAllLink } from "../view-all-link"
 import type { ColumnDef } from "@tanstack/react-table"
 
@@ -11,22 +12,10 @@ import {
 } from "@workspace/ui/components/data-table"
 import { Progress } from "@workspace/ui/components/progress"
 
+import { getProjectHref } from "@/lib/detail-links"
+import { STATUS_CLASSNAME, STATUS_LABEL } from "@/lib/project-status"
 import { formatShortDate, getDueInfo, type DueTone } from "@/lib/due-date"
-import type { Project, ProjectStatus } from "@/models/project"
-
-const STATUS_LABEL: Record<ProjectStatus, string> = {
-  created: "Erstellt",
-  active: "Aktiv",
-  paused: "Pausiert",
-  completed: "Beendet",
-}
-
-const STATUS_CLASSNAME: Record<ProjectStatus, string> = {
-  created: "bg-status-paused-tint text-status-paused",
-  active: "bg-status-active-tint text-status-active",
-  paused: "bg-status-paused-tint text-status-paused",
-  completed: "bg-status-completed-tint text-status-completed",
-}
+import type { Project } from "@/models/project"
 
 const DUE_TONE_CLASSNAME: Record<DueTone, string> = {
   overdue: "text-destructive-dark",
@@ -138,6 +127,21 @@ const columnsWithCirculation: ColumnDef<Project, unknown>[] = [
   ...baseColumns.slice(CUSTOMER_COLUMN_INDEX + 1),
 ]
 
+function withNameLinks(columns: ColumnDef<Project, unknown>[], locale?: string): ColumnDef<Project, unknown>[] {
+  return columns.map((column) =>
+    "accessorKey" in column && column.accessorKey === "name"
+      ? {
+          ...column,
+          cell: ({ row }) => (
+            <a href={getProjectHref(row.original.id, locale)} className="block max-w-60 truncate font-medium text-foreground hover:underline">
+              {row.original.name}
+            </a>
+          ),
+        }
+      : column,
+  )
+}
+
 export function ProjectsTable({
   projects,
   title,
@@ -145,6 +149,8 @@ export function ProjectsTable({
   pageSize,
   paginationLabels,
   viewAll,
+  linkNames = false,
+  locale,
 }: {
   projects: Project[]
   title?: string
@@ -153,7 +159,14 @@ export function ProjectsTable({
   paginationLabels?: DataTablePaginationLabels
   /** Link unter der Tabelle, wenn das Widget nur eine Vorschau zeigt. */
   viewAll?: { href: string; label: string }
+  /** Projektname als Link zur Detailseite (nur für interne Rollen). */
+  linkNames?: boolean
+  locale?: string
 }) {
+  const columns = useMemo(() => {
+    const selected = showCirculation ? columnsWithCirculation : baseColumns
+    return linkNames ? withNameLinks(selected, locale) : selected
+  }, [showCirculation, linkNames, locale])
   return (
     <div className="rounded-3xl border border-border bg-card p-6">
       {(title || viewAll) && (
@@ -165,7 +178,7 @@ export function ProjectsTable({
         </div>
       )}
       <DataTable
-        columns={showCirculation ? columnsWithCirculation : baseColumns}
+        columns={columns}
         data={projects}
         pageSize={pageSize}
         paginationLabels={paginationLabels}
