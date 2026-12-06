@@ -12,6 +12,7 @@ const FIELDS = [
   "status",
   "pal_date",
   "circulation",
+  "tenant.id",
   "tenant.tenant_name",
   "tasks.completed",
 ]

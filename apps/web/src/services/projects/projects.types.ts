@@ -9,6 +9,6 @@ export type PrintingLineRow = {
   pal_date: string | null
   buffer_days: number | null
   circulation: number | null
-  tenant: { tenant_name: string | null } | null
+  tenant: { id: string; tenant_name: string | null } | null
   tasks: { completed: boolean | null }[] | null
 }

@@ -10,7 +10,7 @@ const row: PrintingLineRow = {
   pal_date: "2026-11-20",
   buffer_days: 2,
   circulation: 30000,
-  tenant: { tenant_name: "Weber Medien GmbH" },
+  tenant: { id: "t1", tenant_name: "Weber Medien GmbH" },
   tasks: [{ completed: true }, { completed: false }, { completed: null }],
 }
 
@@ -23,6 +23,7 @@ describe("toProject", () => {
       palDate: new Date(2026, 10, 20),
       dataHandoverDate: new Date(2026, 10, 18),
       customer: "Weber Medien GmbH",
+      customerId: "t1",
       progress: { done: 1, total: 3 },
       circulation: 30000,
     })
@@ -60,6 +61,7 @@ describe("toProject", () => {
       name: "",
       dataHandoverDate: new Date(2026, 10, 20),
       customer: "",
+      customerId: "",
       progress: { done: 0, total: 0 },
       circulation: 0,
     })

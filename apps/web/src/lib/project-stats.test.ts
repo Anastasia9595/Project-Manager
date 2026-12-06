@@ -14,6 +14,7 @@ const project = (
   palDate,
   dataHandoverDate: palDate,
   customer: "",
+  customerId: "",
   progress: { done: 0, total: 0 },
   circulation: 0,
 })

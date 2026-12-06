@@ -29,6 +29,7 @@ export function toTrackedTask(row: TaskItemRow): TrackedTask | null {
     projectId: line?.id ?? "",
     projectName: line?.name ?? "",
     customer: line?.tenant?.tenant_name ?? "",
+    customerId: line?.tenant?.id ?? "",
     priority: row.priority ?? "medium",
     dueDate: parseDayKey(row.due_date),
     done: row.completed ?? false,

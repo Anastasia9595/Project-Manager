@@ -13,6 +13,7 @@ const task: TrackedTask = {
   projectId: "p1",
   projectName: "Flyer",
   customer: "Muster GmbH",
+  customerId: "c1",
   priority: "high",
   dueDate: new Date(2026, 10, 27),
   done: false,

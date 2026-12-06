@@ -14,7 +14,7 @@ export type TaskItemRow = {
     id: string
     name: string | null
     status: PrintingLineStatus | null
-    tenant: { tenant_name: string | null } | null
+    tenant: { id: string; tenant_name: string | null } | null
   } | null
   time_entries: TimeEntryRow[] | null
 }

@@ -10,6 +10,8 @@ export type Project = {
   palDate: Date
   dataHandoverDate: Date
   customer: string
+  /** Verweis auf den Kunden (Detailseite); leer ohne Kunde. */
+  customerId: string
   progress: { done: number; total: number },
   circulation: number,
 }

@@ -31,6 +31,7 @@ export function project(id: string, title: string): Project {
     palDate: WEEK_START,
     dataHandoverDate: WEEK_START,
     customer: "Kunde",
+    customerId: "c1",
     progress: { done: 0, total: 1 },
     circulation: 0,
   }
@@ -43,6 +44,7 @@ export function task(id: string, projectId: string, title: string): TrackedTask 
     projectId,
     projectName: `${projectId}_intern`,
     customer: "Kunde",
+    customerId: "c1",
     priority: "medium",
     dueDate: WEEK_START,
     done: false,
