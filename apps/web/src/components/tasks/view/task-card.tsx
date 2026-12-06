@@ -8,6 +8,8 @@ import {
 } from "@/components/tasks/task-table/task-due-date-label"
 import { TaskTimerButton } from "@/components/tasks/task-table/task-timer-button"
 import type { Dictionary } from "@/i18n"
+import { getCustomerContactHref } from "@/lib/customer-contacts"
+import { getProjectHref, getTaskHref } from "@/lib/detail-links"
 import { formatClock, formatHoursMinutes } from "@/lib/tracked-tasks"
 import type { TaskRow } from "@/models/task"
 
@@ -16,10 +18,12 @@ function TaskCardMeta({
   icon,
   label,
   value,
+  href,
 }: {
   icon: IconSvgElement
   label: string
   value: string
+  href?: string
 }) {
   return (
     <p
@@ -32,7 +36,13 @@ function TaskCardMeta({
         aria-label={label}
         className="size-3.5 shrink-0"
       />
-      <span className="truncate">{value}</span>
+      {href ? (
+        <a href={href} className="truncate hover:underline">
+          {value}
+        </a>
+      ) : (
+        <span className="truncate">{value}</span>
+      )}
     </p>
   )
 }
@@ -44,9 +54,11 @@ function TaskCardMeta({
 export function TaskCard({
   task,
   dict,
+  locale,
 }: {
   task: TaskRow
   dict: Dictionary["tasksPage"]
+  locale?: string
 }) {
   return (
     <article
@@ -66,18 +78,22 @@ export function TaskCard({
 
       <div className="min-w-0">
         <h3 className="line-clamp-2 text-sm font-semibold text-foreground">
-          {task.title}
+          <a href={getTaskHref(task.id, locale)} className="hover:underline">
+            {task.title}
+          </a>
         </h3>
         <TaskCardMeta
           icon={Folder01Icon}
           label={dict.columns.project}
           value={task.projectName}
+          href={getProjectHref(task.projectId, locale)}
         />
         {task.customer && (
           <TaskCardMeta
             icon={UserIcon}
             label={dict.columns.customer}
             value={task.customer}
+            href={getCustomerContactHref(task.customerId, locale)}
           />
         )}
         <p className="mt-1 text-sm">

@@ -14,9 +14,11 @@ import type { TaskRow } from "@/models/task"
 export function TaskBoard({
   groups,
   dict,
+  locale,
 }: {
   groups: { key: TaskGroupKey; tasks: TaskRow[] }[]
   dict: Dictionary["tasksPage"]
+  locale?: string
 }) {
   const { isExpanded, toggle } = useCollapsedIds()
 
@@ -44,7 +46,7 @@ export function TaskBoard({
                 </p>
               ) : (
                 tasks.map((task) => (
-                  <TaskCard key={task.id} task={task} dict={dict} />
+                  <TaskCard key={task.id} task={task} dict={dict} locale={locale} />
                 ))
               )}
             </CollapsibleContent>

@@ -7,11 +7,14 @@ import { TaskDueDateLabel } from "@/components/tasks/task-table/task-due-date-la
 import { TaskTimerButton } from "@/components/tasks/task-table/task-timer-button"
 import { TaskTrackedTime } from "@/components/tasks/task-table/task-tracked-time"
 import type { Dictionary } from "@/i18n"
+import { getCustomerContactHref } from "@/lib/customer-contacts"
+import { getProjectHref, getTaskHref } from "@/lib/detail-links"
 import { PRIORITY_ORDER } from "@/lib/tasks"
 import type { TaskRow } from "@/models/task"
 
 export function createTaskColumns(
-  dict: Dictionary["tasksPage"]
+  dict: Dictionary["tasksPage"],
+  locale?: string
 ): ColumnDef<TaskRow, unknown>[] {
   const { columns, priority, timer, hoursUnit } = dict
   return [
@@ -21,9 +24,12 @@ export function createTaskColumns(
         <DataTableColumnHeader column={column} title={columns.task} />
       ),
       cell: ({ row }) => (
-        <span className="font-semibold text-foreground">
+        <a
+          href={getTaskHref(row.original.id, locale)}
+          className="font-semibold text-foreground hover:underline"
+        >
           {row.original.title}
-        </span>
+        </a>
       ),
     },
     {
@@ -32,12 +38,13 @@ export function createTaskColumns(
         <DataTableColumnHeader column={column} title={columns.project} />
       ),
       cell: ({ row }) => (
-        <span
-          className="block max-w-80 truncate"
+        <a
+          href={getProjectHref(row.original.projectId, locale)}
+          className="block max-w-80 truncate hover:underline"
           title={row.original.projectName}
         >
           {row.original.projectName}
-        </span>
+        </a>
       ),
     },
     {
@@ -46,9 +53,13 @@ export function createTaskColumns(
         <DataTableColumnHeader column={column} title={columns.customer} />
       ),
       cell: ({ row }) => (
-        <span className="block max-w-60 truncate" title={row.original.customer}>
+        <a
+          href={getCustomerContactHref(row.original.customerId, locale)}
+          className="block max-w-60 truncate hover:underline"
+          title={row.original.customer}
+        >
           {row.original.customer}
-        </span>
+        </a>
       ),
     },
     {

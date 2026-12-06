@@ -49,7 +49,7 @@ export function TasksPage({
     filter
   )
 
-  const columns = useMemo(() => createTaskColumns(dict), [dict])
+  const columns = useMemo(() => createTaskColumns(dict, locale), [dict, locale])
 
   return (
     <div className="flex flex-col gap-6">
@@ -104,7 +104,7 @@ export function TasksPage({
       {groups.length === 0 ? (
         <TasksEmptyState message={dict.noResults} />
       ) : view === "kanban" ? (
-        <TaskBoard groups={groups} dict={dict} />
+        <TaskBoard groups={groups} dict={dict} locale={locale} />
       ) : (
         groups.map((group) => (
           <TaskGroup

@@ -12,6 +12,7 @@ import {
 } from "@workspace/ui/components/data-table"
 import { Progress } from "@workspace/ui/components/progress"
 
+import { getCustomerContactHref } from "@/lib/customer-contacts"
 import { getProjectHref } from "@/lib/detail-links"
 import { STATUS_CLASSNAME, STATUS_LABEL } from "@/lib/project-status"
 import { formatShortDate, getDueInfo, type DueTone } from "@/lib/due-date"
@@ -129,7 +130,19 @@ const columnsWithCirculation: ColumnDef<Project, unknown>[] = [
 
 function withNameLinks(columns: ColumnDef<Project, unknown>[], locale?: string): ColumnDef<Project, unknown>[] {
   return columns.map((column) =>
-    "accessorKey" in column && column.accessorKey === "name"
+    "accessorKey" in column && column.accessorKey === "customer"
+      ? {
+          ...column,
+          cell: ({ row }) =>
+            row.original.customerId ? (
+              <a href={getCustomerContactHref(row.original.customerId, locale)} className="hover:underline">
+                {row.original.customer}
+              </a>
+            ) : (
+              row.original.customer
+            ),
+        }
+      : "accessorKey" in column && column.accessorKey === "name"
       ? {
           ...column,
           cell: ({ row }) => (
