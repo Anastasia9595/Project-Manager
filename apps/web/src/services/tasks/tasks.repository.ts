@@ -16,6 +16,7 @@ const FIELDS = [
   "printing_lines.id",
   "printing_lines.name",
   "printing_lines.status",
+  "printing_lines.tenant.id",
   "printing_lines.tenant.tenant_name",
   "time_entries.work_date",
   "time_entries.hours",

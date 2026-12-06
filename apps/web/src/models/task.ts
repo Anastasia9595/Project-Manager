@@ -22,6 +22,7 @@ export type TrackedTask = Task & {
   /** Verweis auf `Project.id` (in Directus: Relation `printing_lines`). */
   projectId: string
   customer: string
+  customerId: string
   timeEntries: TimeEntry[]
 }
 

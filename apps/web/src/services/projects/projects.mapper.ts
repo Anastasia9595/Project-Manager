@@ -25,6 +25,7 @@ export function toProject(row: PrintingLineRow): Project | null {
     palDate,
     dataHandoverDate: addDays(palDate, -(row.buffer_days ?? 0)),
     customer: row.tenant?.tenant_name ?? "",
+    customerId: row.tenant?.id ?? "",
     progress: {
       done: tasks.filter((task) => task.completed).length,
       total: tasks.length,

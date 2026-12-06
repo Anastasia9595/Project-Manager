@@ -35,6 +35,7 @@ function project(overrides: Partial<Project>): Project {
     palDate: new Date(2026, 9, 20),
     dataHandoverDate: new Date(2026, 9, 18),
     customer: "Kunde",
+    customerId: "c1",
     progress: { done: 2, total: 5 },
     circulation: 1000,
     ...overrides,
@@ -48,6 +49,7 @@ function trackedTask(
     ...task(overrides),
     projectId: "1",
     customer: "Kunde",
+    customerId: "c1",
     timeEntries: [],
     ...overrides,
   }
