@@ -25,8 +25,15 @@ export function TasksViewSwitch({
     <div
       role="group"
       aria-label={labels.viewSwitch}
-      className="flex rounded-4xl border border-border bg-input/30 p-0.5"
+      className="relative grid grid-cols-2 rounded-4xl border border-border bg-input/30 p-0.5"
     >
+      {/* Gleitende Markierung; beide Felder sind gleich breit, daher genügt eine Verschiebung um 100 %. */}
+      <span
+        aria-hidden
+        className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-0.125rem)] rounded-4xl bg-card shadow-xs transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          value === TASKS_VIEWS[1] ? "translate-x-full" : ""
+        }`}
+      />
       {TASKS_VIEWS.map((view) => {
         const active = view === value
         return (
@@ -35,9 +42,9 @@ export function TasksViewSwitch({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(view)}
-            className={`flex h-7 cursor-pointer items-center gap-1.5 rounded-4xl px-3 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none ${
+            className={`relative flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-4xl px-3 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none ${
               active
-                ? "bg-card text-foreground shadow-xs"
+                ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >

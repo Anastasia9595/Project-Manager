@@ -1,16 +1,13 @@
-import {
-  Collapsible,
-  CollapsibleContent,
-} from "@workspace/ui/components/collapsible"
-
-import { TaskGroupTrigger } from "@/components/tasks/task-group/task-group-trigger"
-import { TaskCard } from "@/components/tasks/view/task-card"
+import { BoardColumn } from "@/components/tasks/view/board-column"
+import { useColumnOverrides } from "@/hooks/use-column-overrides"
 import type { Dictionary } from "@/i18n"
-import { useCollapsedIds } from "@/hooks/use-collapsed-ids"
 import { TASK_GROUP_ORDER, type TaskGroupKey } from "@/lib/tracked-tasks"
 import type { TaskRow } from "@/models/task"
 
-/** Kanban: eine Spalte je Fälligkeits-Gruppe, auch leere bleiben sichtbar. */
+/**
+ * Kanban: eine Spalte je Fälligkeits-Gruppe. Offene Spalten füllen den Platz,
+ * eingeklappte bleiben an ihrem Platz als schmale Kacheln mit großer Zahl.
+ */
 export function TaskBoard({
   groups,
   dict,
@@ -20,37 +17,22 @@ export function TaskBoard({
   dict: Dictionary["tasksPage"]
   locale?: string
 }) {
-  const { isExpanded, toggle } = useCollapsedIds()
+  const { overrides, set } = useColumnOverrides()
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="flex min-h-[max(24rem,calc(100dvh-24rem))] gap-4">
       {TASK_GROUP_ORDER.map((key) => {
         const tasks = groups.find((group) => group.key === key)?.tasks ?? []
         return (
-          <Collapsible
+          <BoardColumn
             key={key}
-            open={isExpanded(key)}
-            onOpenChange={() => toggle(key)}
-            render={<section aria-label={dict.groups[key]} />}
-            className="flex flex-col gap-3 rounded-2xl bg-muted/20 p-3"
-          >
-            <TaskGroupTrigger
-              title={dict.groups[key]}
-              count={tasks.length}
-              open={isExpanded(key)}
-            />
-            <CollapsibleContent className="flex flex-col gap-3">
-              {tasks.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-border px-3 py-6 text-center text-xs text-muted-foreground">
-                  {dict.emptyColumn}
-                </p>
-              ) : (
-                tasks.map((task) => (
-                  <TaskCard key={task.id} task={task} dict={dict} locale={locale} />
-                ))
-              )}
-            </CollapsibleContent>
-          </Collapsible>
+            columnKey={key}
+            tasks={tasks}
+            open={overrides[key] ?? tasks.length > 0}
+            onToggle={(open) => set(key, open)}
+            dict={dict}
+            locale={locale}
+          />
         )
       })}
     </div>

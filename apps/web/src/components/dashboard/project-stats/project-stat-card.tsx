@@ -7,6 +7,7 @@ const TONE_CLASSNAMES: Record<ProjectStatTone, string> = {
   warning: "bg-warning-tint text-warning-dark",
   success: "bg-success-tint text-success-dark",
   neutral: "bg-muted text-muted-foreground",
+  muted: "bg-muted/40 text-foreground",
 }
 
 export function ProjectStatCard({ label, value, unit, icon, tone }: ProjectStat) {

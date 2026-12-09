@@ -150,16 +150,23 @@ const de = {
     viewSwitch: "Ansicht",
     views: { list: "Liste", kanban: "Kanban" },
     emptyColumn: "Keine Aufgaben",
+    board: {
+      count: "{count} Aufgaben",
+      countOne: "1 Aufgabe",
+      noneSpoken: "keine Aufgaben",
+      start: "Starten",
+      tracked: "erfasst",
+      markDone: "Aufgabe erledigt",
+      saveError: "Der Status konnte nicht gespeichert werden.",
+      collapse: "zuklappen",
+      expand: "aufklappen",
+    },
     filter: {
       reset: "Zurücksetzen",
       search: "Suchen",
       empty: "Keine Treffer",
       count: "Aufgaben",
       remove: "Filter entfernen: {name}",
-    },
-    summary: {
-      today: "Heute erfasst",
-      week: "Diese Woche erfasst",
     },
     timer: {
       running: "Läuft:",
@@ -643,6 +650,32 @@ const de = {
     },
   },
 
+  sidebarTimer: {
+    idleTitle: "Kein Timer aktiv",
+    idleHint: "Wähle ein Projekt und eine Aufgabe, um die Zeit zu starten.",
+    last: "Zuletzt erfasst",
+    start: "Timer starten",
+    stop: "Stopp",
+    today: "Heute",
+    week: "Woche",
+    hoursUnit: "Std.",
+    bookError: "Die Zeit konnte nicht gebucht werden.",
+    dialog: {
+      title: "Timer starten",
+      description: "Wähle das Projekt und die Aufgabe, an der du gerade arbeitest.",
+      project: "Projekt",
+      projectPlaceholder: "Projekt wählen",
+      task: "Aufgabe",
+      noTasks: "Keine offenen Aufgaben vorhanden.",
+      loading: "Aufgaben werden geladen …",
+      loadError: "Die Aufgaben konnten nicht geladen werden.",
+      retry: "Erneut versuchen",
+      cancel: "Abbrechen",
+      close: "Schließen",
+      noTime: "–",
+    },
+  },
+
   taskDetail: {
     back: "Aufgaben", breadcrumbLabel: "Brotkrumen-Navigation", details: "Details", texts: "Texte", description: "Beschreibung", notes: "Notizen",
     project: "Projekt", priority: "Priorität", dueDate: "Fällig", assignee: "Zuständig", tracked: "Meine erfasste Zeit",
@@ -666,6 +699,7 @@ export type Dictionary = {
   dashboard: typeof de.dashboard
   projectDetail: typeof de.projectDetail
   taskDetail: typeof de.taskDetail
+  sidebarTimer: typeof de.sidebarTimer
 }
 
 export default de satisfies Dictionary

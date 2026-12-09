@@ -3,6 +3,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 import { DataTableColumnHeader } from "@workspace/ui/components/data-table"
 
 import { TaskPriorityBadge } from "@/components/dashboard/my-tasks/task-priority-badge"
+import { TaskDoneCheckbox } from "@/components/tasks/task-done-checkbox"
 import { TaskDueDateLabel } from "@/components/tasks/task-table/task-due-date-label"
 import { TaskTimerButton } from "@/components/tasks/task-table/task-timer-button"
 import { TaskTrackedTime } from "@/components/tasks/task-table/task-tracked-time"
@@ -18,6 +19,12 @@ export function createTaskColumns(
 ): ColumnDef<TaskRow, unknown>[] {
   const { columns, priority, timer, hoursUnit } = dict
   return [
+    {
+      id: "done",
+      enableSorting: false,
+      header: () => <span className="sr-only">{dict.board.markDone}</span>,
+      cell: ({ row }) => <TaskDoneCheckbox task={row.original} dict={dict} />,
+    },
     {
       accessorKey: "title",
       header: ({ column }) => (

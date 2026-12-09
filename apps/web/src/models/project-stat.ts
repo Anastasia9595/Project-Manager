@@ -1,6 +1,6 @@
 import type { IconSvgElement } from "@hugeicons/react"
 
-export type ProjectStatTone = "error" | "warning" | "success" | "neutral"
+export type ProjectStatTone = "error" | "warning" | "success" | "neutral" | "muted"
 
 export type ProjectStat = {
   label: string
