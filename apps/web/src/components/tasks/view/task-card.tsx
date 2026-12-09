@@ -1,126 +1,18 @@
-import {
-  AlertCircleIcon,
-  Calendar03Icon,
-  Clock01Icon,
-  Folder01Icon,
-  PlayIcon,
-  StopIcon,
-  UserIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react"
+import { Clock01Icon, Folder01Icon, UserIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 
-import { Button } from "@workspace/ui/components/button"
 import { Checkbox } from "@workspace/ui/components/checkbox"
 
 import { TaskPriorityBadge } from "@/components/dashboard/my-tasks/task-priority-badge"
-import { NOTE_CLASSNAME } from "@/components/tasks/task-table/task-due-date-label"
-import { useTaskDone } from "@/components/tasks/task-done-checkbox"
+import { TaskCardDue } from "@/components/tasks/view/task-card-due"
+import { TaskCardMeta } from "@/components/tasks/view/task-card-meta"
+import { TaskCardTimer } from "@/components/tasks/view/task-card-timer"
+import { useTaskDone } from "@/hooks/use-task-done"
 import type { Dictionary } from "@/i18n"
 import { getCustomerContactHref } from "@/lib/customer-contacts"
-import { getRelativeDueInfo } from "@/lib/due-date"
 import { getProjectHref, getTaskHref } from "@/lib/detail-links"
-import { useStopTimer } from "@/hooks/use-stop-timer"
-import { useTaskTimerStore } from "@/lib/task-timer-store"
 import { formatClock, formatHoursMinutes } from "@/lib/tracked-tasks"
 import type { TaskRow } from "@/models/task"
-
-/** Zeile mit Icon; `label` benennt das Icon für Screenreader. */
-function TaskCardMeta({
-  icon,
-  label,
-  value,
-  href,
-}: {
-  icon: IconSvgElement
-  label: string
-  value: string
-  href?: string
-}) {
-  return (
-    <p
-      className="flex items-center gap-2 text-sm text-muted-foreground"
-      title={value}
-    >
-      <HugeiconsIcon
-        icon={icon}
-        role="img"
-        aria-label={label}
-        className="size-4 shrink-0"
-      />
-      {href ? (
-        <a href={href} className="truncate hover:underline">
-          {value}
-        </a>
-      ) : (
-        <span className="truncate">{value}</span>
-      )}
-    </p>
-  )
-}
-
-/** Fälligkeit mit Zusatz; überfällig und heute sind farbig und fett. */
-function TaskCardDue({ date }: { date: Date }) {
-  const due = getRelativeDueInfo(date)
-  const urgent = due.tone !== "upcoming"
-  return (
-    <p
-      className={`flex items-center gap-2 text-sm ${
-        urgent
-          ? `font-semibold ${NOTE_CLASSNAME[due.tone]}`
-          : "text-muted-foreground"
-      }`}
-    >
-      <HugeiconsIcon
-        icon={due.tone === "overdue" ? AlertCircleIcon : Calendar03Icon}
-        aria-hidden
-        className="size-4 shrink-0"
-      />
-      <span>
-        {due.label}
-        {due.note && ` · ${due.note}`}
-      </span>
-    </p>
-  )
-}
-
-/** Start/Stop mit Beschriftung; Verhalten wie `TaskTimerButton`. */
-function TaskCardTimer({
-  task,
-  dict,
-}: {
-  task: TaskRow
-  dict: Dictionary["tasksPage"]
-}) {
-  const start = useTaskTimerStore((state) => state.start)
-  const stop = useStopTimer(dict.timer.bookError)
-  // Sichtbar bleibt immer "Starten"/"Stoppen"; der Grund fürs Sperren steht nur im Tooltip.
-  const label = task.isRunning
-    ? dict.timer.stopTask
-    : task.canStart
-      ? dict.timer.start
-      : dict.timer.locked
-  return (
-    <Button
-      variant={task.isRunning ? "secondary" : "default"}
-      size="sm"
-      aria-label={label}
-      title={label}
-      disabled={!task.isRunning && !task.canStart}
-      onClick={() =>
-        task.isRunning
-          ? stop()
-          : start(task.id, { title: task.title, customer: task.customer })
-      }
-      className={`min-w-28 shrink-0 whitespace-nowrap ${task.isRunning ? "text-destructive" : "text-white"}`}
-    >
-      <HugeiconsIcon
-        icon={task.isRunning ? StopIcon : PlayIcon}
-        className="size-4"
-      />
-      {task.isRunning ? dict.timer.stop : dict.board.start}
-    </Button>
-  )
-}
 
 /**
  * Aufgabenkarte fürs Kanban: Titel mit Priorität, Projekt, Kunde, Fälligkeit,
