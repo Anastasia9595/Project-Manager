@@ -6,7 +6,6 @@ import {
   TASK_GROUP_ORDER,
   buildTaskRows,
   getRunningSeconds,
-  getTimeSummary,
   groupTasksByDue,
   matchesTaskFilter,
   matchesTaskQuery,
@@ -68,7 +67,6 @@ export function useTrackedTasks(
 
   return {
     openTaskCount: openTasks.length,
-    summary: getTimeSummary(allEntries, active, now),
     runningTimer,
     groups,
   }

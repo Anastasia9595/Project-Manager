@@ -7,17 +7,20 @@ import type { TimeEntry } from "@/models/task"
 // Der Store ist global: es darf immer nur genau ein Timer laufen, egal wie viele
 // Komponenten ihn anzeigen.
 
+/** Anzeigedaten der laufenden Aufgabe, damit die Sidebar sie ohne Abruf zeigen kann. */
+export type TimerTaskInfo = { title: string; customer: string }
+
 export type ActiveTimer = {
   taskId: string
   startedAt: number
-}
+} & Partial<TimerTaskInfo>
 
 type TaskTimerState = {
   active: ActiveTimer | null
   /** Sitzungszustand: in dieser Sitzung beendete Einträge für die sofortige Anzeige; nach dem Neuladen kommen sie aus Directus. */
   entries: TimeEntry[]
   /** Startet den Timer - wird ignoriert, solange bereits ein Timer läuft. */
-  start: (taskId: string) => void
+  start: (taskId: string, info?: TimerTaskInfo) => void
   /** Stoppt den laufenden Timer und gibt den fertigen Eintrag zurück (null, wenn keiner lief). */
   stop: () => TimeEntry | null
   /** Entfernt einen Eintrag wieder, z. B. wenn das Buchen fehlgeschlagen ist. */
@@ -31,9 +34,9 @@ export const useTaskTimerStore = create<TaskTimerState>()(
     (set, get) => ({
       active: null,
       entries: [],
-      start: (taskId) => {
+      start: (taskId, info) => {
         if (get().active) return
-        set({ active: { taskId, startedAt: Date.now() } })
+        set({ active: { taskId, startedAt: Date.now(), ...info } })
       },
       stop: () => {
         const { active, entries } = get()

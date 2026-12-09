@@ -29,7 +29,11 @@ export function TaskTimerButton({
       aria-label={label}
       title={label}
       disabled={!task.isRunning && !task.canStart}
-      onClick={() => (task.isRunning ? stop() : start(task.id))}
+      onClick={() =>
+        task.isRunning
+          ? stop()
+          : start(task.id, { title: task.title, customer: task.customer })
+      }
       className={
         task.isRunning
           ? "text-destructive hover:text-destructive"

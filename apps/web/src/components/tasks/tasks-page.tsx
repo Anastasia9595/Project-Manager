@@ -17,11 +17,11 @@ import {
   TasksViewSwitch,
   type TasksView,
 } from "@/components/tasks/view/tasks-view-switch"
-import { TimeSummaryCards } from "@/components/tasks/time-summary/time-summary-cards"
+import { TaskKpiCards } from "@/components/tasks/kpi/task-kpi-cards"
 import { useStopTimer } from "@/hooks/use-stop-timer"
 import { useTrackedTasks } from "@/hooks/use-tracked-tasks"
 import { getDictionary } from "@/i18n"
-import { EMPTY_TASK_FILTER } from "@/lib/tracked-tasks"
+import { EMPTY_TASK_FILTER, TASK_GROUP_ORDER } from "@/lib/tracked-tasks"
 import type { TrackedTask } from "@/models/task"
 import { fillTemplate } from "@/utils/fill-template"
 
@@ -43,7 +43,7 @@ export function TasksPage({
   const reloadTimer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(reloadTimer.current), [])
   const stopTimer = useStopTimer(dict.timer.bookError)
-  const { openTaskCount, summary, runningTimer, groups } = useTrackedTasks(
+  const { openTaskCount, runningTimer, groups } = useTrackedTasks(
     tasks,
     query,
     filter
@@ -55,7 +55,6 @@ export function TasksPage({
     <div className="flex flex-col gap-6">
       <PageHeader
         title={dict.title}
-        subtitle={`${openTaskCount} ${dict.openTasks}`}
         actions={
           <>
             <SearchInput
@@ -81,15 +80,7 @@ export function TasksPage({
         />
       )}
 
-      <TimeSummaryCards
-        todaySeconds={summary.todaySeconds}
-        weekSeconds={summary.weekSeconds}
-        labels={{
-          today: dict.summary.today,
-          week: dict.summary.week,
-          unit: dict.hoursUnit,
-        }}
-      />
+      <TaskKpiCards groups={groups} order={TASK_GROUP_ORDER} dict={dict} />
 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <TaskFilterBar
@@ -101,10 +92,10 @@ export function TasksPage({
         <TasksViewSwitch value={view} onChange={setView} labels={dict} />
       </div>
 
-      {groups.length === 0 ? (
-        <TasksEmptyState message={dict.noResults} />
-      ) : view === "kanban" ? (
+      {view === "kanban" ? (
         <TaskBoard groups={groups} dict={dict} locale={locale} />
+      ) : groups.length === 0 ? (
+        <TasksEmptyState message={dict.noResults} />
       ) : (
         groups.map((group) => (
           <TaskGroup

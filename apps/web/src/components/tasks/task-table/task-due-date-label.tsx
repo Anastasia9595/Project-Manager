@@ -4,7 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { getRelativeDueInfo, type DueTone } from "@/lib/due-date"
 
 // Nur der Zusatz ist farbig, damit viele überfällige Zeilen nicht alles überstrahlen.
-const NOTE_CLASSNAME: Record<DueTone, string> = {
+export const NOTE_CLASSNAME: Record<DueTone, string> = {
   overdue: "text-destructive-dark dark:text-destructive",
   today: "text-warning-on-tint dark:text-due-soon",
   upcoming: "",
@@ -18,13 +18,7 @@ export function TaskDueNote({ date }: { date: Date }) {
   )
 }
 
-export function TaskDueDateLabel({
-  date,
-  hideNote,
-}: {
-  date: Date
-  hideNote?: boolean
-}) {
+export function TaskDueDateLabel({ date }: { date: Date }) {
   const due = getRelativeDueInfo(date)
   return (
     <span className="inline-flex items-center gap-1.5 text-table-foreground">
@@ -35,7 +29,7 @@ export function TaskDueDateLabel({
       />
       <span>
         {due.label}
-        {due.note && !hideNote && (
+        {due.note && (
           <>
             {" · "}
             <TaskDueNote date={date} />

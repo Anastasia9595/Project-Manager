@@ -85,6 +85,7 @@ export function buildTaskRows(
   })
 }
 
+/** Gebuchte Zeit heute und seit Wochenbeginn, inklusive des laufenden Timers. */
 export function getTimeSummary(
   entries: TimeEntry[],
   active: ActiveTimer | null,

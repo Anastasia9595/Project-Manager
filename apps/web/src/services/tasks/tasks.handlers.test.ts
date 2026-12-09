@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest"
 
-import { handleUpdateTask } from "@/services/tasks/tasks.handlers"
+import { handleMyTasks, handleUpdateTask } from "@/services/tasks/tasks.handlers"
 
 const ID = "3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b"
 
@@ -69,5 +69,21 @@ describe("handleUpdateTask", () => {
     expect(response.status).toBe(400)
     expect(await response.json()).toEqual({ error: "invalid_id" })
     expect(update).not.toHaveBeenCalled()
+  })
+})
+
+describe("handleMyTasks", () => {
+  it("antwortet mit den Aufgaben der Person", async () => {
+    const fetchTasks = vi.fn().mockResolvedValue([{ id: "t1" }])
+    const response = await handleMyTasks("token", fetchTasks)
+    expect(fetchTasks).toHaveBeenCalledWith("token")
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ tasks: [{ id: "t1" }] })
+  })
+
+  it("meldet einen Fehler statt zu werfen", async () => {
+    const fetchTasks = vi.fn().mockRejectedValue(new Error("boom"))
+    const response = await handleMyTasks("token", fetchTasks)
+    expect(response.status).toBeGreaterThanOrEqual(400)
   })
 })

@@ -7,9 +7,10 @@ import {
 } from "@workspace/ui/components/sidebar"
 import { NavMain, type NavGroup, type NavItem } from "./nav-main"
 import { NavUser } from "./nav-user"
+import { SidebarTimer } from "./sidebar-timer/sidebar-timer"
 import { TeamSwitcher } from "./team-switcher"
 import { getDictionary } from "@/i18n"
-import { visibleSidebarKeys } from "@/lib/auth/roles"
+import { canViewInternalWork, visibleSidebarKeys } from "@/lib/auth/roles"
 import type { SessionUser } from "@/lib/auth/types"
 import { NAV_GROUP, NAV_ITEMS, type NavGroupId } from "@/lib/navigation"
 import { getProfileAvatarUrl } from "@/lib/profile-fields"
@@ -27,14 +28,16 @@ export function AppSidebar({
   const visibleKeys = visibleSidebarKeys(user.role)
 
   const itemsOfGroup = (group: NavGroupId): NavItem[] =>
-    NAV_ITEMS.filter((item) => item.group === group && visibleKeys.includes(item.id)).map(
-      ({ id, url, icon }) => ({ id, url, icon, title: dict.sidebar[id] }),
-    )
+    NAV_ITEMS.filter(
+      (item) => item.group === group && visibleKeys.includes(item.id)
+    ).map(({ id, url, icon }) => ({ id, url, icon, title: dict.sidebar[id] }))
 
-  const groups: NavGroup[] = Object.values(NAV_GROUP).map((group) => ({
-    label: dict.sidebar[group].toUpperCase(),
-    items: itemsOfGroup(group),
-  })).filter((group) => group.items.length > 0)
+  const groups: NavGroup[] = Object.values(NAV_GROUP)
+    .map((group) => ({
+      label: dict.sidebar[group].toUpperCase(),
+      items: itemsOfGroup(group),
+    }))
+    .filter((group) => group.items.length > 0)
 
   return (
     <Sidebar collapsible="icon">
@@ -45,6 +48,7 @@ export function AppSidebar({
         <NavMain groups={groups} currentPath={currentPath} />
       </SidebarContent>
       <SidebarFooter>
+        {canViewInternalWork(user.role) && <SidebarTimer locale={locale} />}
         <NavUser
           user={{
             name: user.name,
